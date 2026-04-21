@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foco Premium Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    
+    <div id="vip-modal" class="modal">
+        <div class="modal-content">
+            <h2>⭐ Versão Premium</h2>
+            <p>O limite de metas foi atingido. Assine para liberar metas ilimitadas e funções exclusivas.</p>
+            <div class="pro-options">
+                <a href="https://mpago.la/28PypHz" target="_blank" class="btn-pro-action">
+                    💎 Assinar Versão PRO
+                    <span>R$ 9,90 / mensal</span>
+                </a>
+                <div class="divider">OU</div>
+                <a href="https://mpago.la/1HwGKqt" target="_blank" class="btn-apoio-action">
+                    💙 Apenas Apoiar
+                    <span>Contribuição para o canal</span>
+                </a>
+            </div>
+            <button onclick="closeVip()" class="btn-close">Voltar</button>
+        </div>
+    </div>
+
+    <a href="https://mpago.la/1HwGKqt" target="_blank" class="btn-apoio-fixo">
+        💙 APOIAR O PROJETO
+    </a>
+
+    <div class="app-container">
+        <nav class="tab-menu">
+            <button onclick="switchTab('metas')" class="tab-btn active" id="btn-tab-metas">Metas</button>
+            <button onclick="switchTab('dashboard')" class="tab-btn" id="btn-tab-dash">Dash</button>
+            <button onclick="switchTab('feedback')" class="tab-btn" id="btn-tab-feedback">Feedback</button>
+        </nav>
+
+        <div id="tab-metas" class="tab-content active">
+            <header>
+                <h1>Minhas <span>Metas</span></h1>
+                <div class="progress-wrapper">
+                    <div class="progress-container">
+                        <div id="progressBar"></div>
+                    </div>
+                    <span id="progress-text">Organize sua rotina agora</span>
+                </div>
+            </header>
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Sua meta...">
+                <select id="categoryInput">
+                    <option value="pessoal">👤 Pessoal</option>
+                    <option value="profissional">💼 Trabalho</option>
+                    <option value="financeiro">💰 Finanças</option>
+                    <option value="saude">💪 Saúde</option>
+                    <option value="VIP">💎 [PRO] Extra</option>
+                </select>
+                <button onclick="addTask()" class="add-btn">+</button>
+            </div>
+            <ul id="taskList"></ul>
+        </div>
+
+        <div id="tab-dashboard" class="tab-content">
+            <h2>Relatório de <span>Foco</span></h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <small>Feitas</small>
+                    <p id="stat-done">0</p>
+                </div>
+                <div class="stat-card">
+                    <small>Restam</small>
+                    <p id="stat-pending">0</p>
+                </div>
+            </div>
+            <button class="btn-pro-feature" onclick="showVip()">📑 Gerar Relatório PDF (PRO)</button>
+        </div>
+
+        <div id="tab-feedback" class="tab-content">
+            <h2>Falar com o <span>Criador</span></h2>
+            <p style="text-align: center; font-size: 0.8rem; color: #888; margin-bottom: 20px;">Sugestões, bugs ou ideias? Envie sua mensagem abaixo.</p>
+            <div class="input-group">
+                <textarea id="feedbackText" placeholder="Escreva sua mensagem aqui..." rows="6"></textarea>
+                <button onclick="sendFeedback()" class="add-btn" style="font-size: 1rem;">ENVIAR FEEDBACK</button>
+            </div>
+            <div class="info-smart" style="text-align: center;">
+                <p>Sua mensagem será enviada diretamente para o desenvolvedor.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
